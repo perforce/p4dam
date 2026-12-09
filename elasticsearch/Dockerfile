@@ -3,7 +3,7 @@
 # --------------------------------------------------------------------------------
 
 # Make sure p4search-filter exists for the exact Elasticsearch version
-FROM docker.elastic.co/elasticsearch/elasticsearch:9.5.2
+FROM docker.elastic.co/elasticsearch/elasticsearch:9.5.4
 
 USER root
 
@@ -18,6 +18,6 @@ RUN printf '%s\n' \
     'gpgkey=https://package.perforce.com/perforce.pubkey' \
     > /etc/yum.repos.d/perforce.repo
 
-RUN microdnf install -y dnf && dnf --forcearch=x86_64 install -y p4search-filter-2026.4\*
+RUN microdnf install -y dnf && dnf --forcearch=x86_64 install -y p4search-filter-2026.5\*
 
 USER elasticsearch
